@@ -1,0 +1,109 @@
+<!doctype html><html lang="ms"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#155e4b"><link rel="manifest" href="manifest.webmanifest">
+<title>JAWI JUNIOR</title>
+<style>
+:root{--g:#155e4b;--g2:#25866b;--mint:#eaf7f0;--gold:#ffd36b;--ink:#18352c;--muted:#718078;--line:#e3eee7;--bg:#f7fbf8}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+header{background:linear-gradient(130deg,var(--g),var(--g2));color:white;padding:18px 18px 25px;border-radius:0 0 26px 26px}.wrap{max-width:980px;margin:auto}.top{display:flex;justify-content:space-between;align-items:center}.logo{font-weight:900;letter-spacing:1px;font-size:21px}.tag{font-size:11px;border:1px solid #ffffff55;background:#ffffff20;border-radius:30px;padding:7px 10px}.hero{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:22px}.hero h1{font-size:clamp(28px,5vw,42px);line-height:1.05;margin:0 0 8px}.hero p{margin:0;color:#e7fff3}.mascot{font-size:54px;padding:12px;border-radius:22px;background:#ffffff20}
+main{max-width:980px;margin:auto;padding:18px 15px 100px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.stat,.panel{background:#fff;border:1px solid var(--line);border-radius:17px;padding:14px}.stat strong{display:block;color:var(--g);font-size:21px}.muted{color:var(--muted);font-size:12px}.heading{display:flex;justify-content:space-between;align-items:end;margin:24px 0 12px}.heading h2{font-size:19px;margin:0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:11px}.module{background:white;border:1px solid var(--line);border-radius:18px;padding:15px;text-align:left;color:inherit;cursor:pointer}.module .ico{font-size:28px}.module h3{margin:7px 0 4px;font-size:16px}.module p{margin:0;color:var(--muted);font-size:12px;line-height:1.45}.bar{height:6px;background:#edf3ef;border-radius:9px;margin-top:12px;overflow:hidden}.bar i{display:block;height:100%;background:#37a47a}
+button{font:inherit}.primary,.soft,.back{border:0;border-radius:12px;padding:10px 14px;font-weight:700;cursor:pointer}.primary{background:var(--g);color:white}.soft,.back{background:var(--mint);color:var(--g)}.view{display:none}.view.active{display:block}.toolbar{display:flex;align-items:center;gap:10px;margin:2px 0 16px}.toolbar h2{font-size:18px;margin:0}.lesson{background:white;border:1px solid var(--line);border-radius:22px;padding:20px;text-align:center}.arabic{font-family:"Noto Naskh Arabic","Amiri",serif;direction:rtl;font-size:55px;line-height:1.8}.pron{font-size:21px;color:var(--g);font-weight:800}.actions{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px}.rows{display:grid;gap:8px;margin-top:12px}.item{display:flex;align-items:center;justify-content:space-between;gap:10px;background:white;border:1px solid var(--line);border-radius:13px;padding:12px}.item small{display:block;color:var(--muted);margin-top:3px}.notice{background:#fff8e6;border:1px solid #f0dfb4;color:#71551d;border-radius:14px;padding:13px;margin-top:15px;font-size:12px;line-height:1.5}.field{width:100%;border:1px solid var(--line);border-radius:12px;padding:11px;font:inherit}.choices{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-top:14px}.choice{background:white;border:1px solid var(--line);border-radius:13px;padding:14px;font-size:25px;cursor:pointer}.choice:active{background:var(--mint)}nav{position:fixed;z-index:5;bottom:0;left:0;right:0;display:flex;justify-content:center;gap:clamp(18px,6vw,55px);background:#ffffffed;backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:9px 8px calc(9px + env(safe-area-inset-bottom))}nav button{border:0;background:none;color:var(--muted);font-size:11px}nav b{display:block;font-size:20px}footer{text-align:center;color:var(--muted);font-size:11px;margin:25px 0}
+.video-panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:14px}.video-frame{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;border-radius:12px;background:#102820}.video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}.video-panel h3{margin:0 0 7px;font-size:16px}.video-panel p{margin:0 0 12px}.video-link{display:inline-block;text-decoration:none;background:var(--g);color:#fff;padding:10px 13px;border-radius:11px;font-weight:700;font-size:13px}
+@media(max-width:520px){.mascot{font-size:44px}.stat{padding:10px}.stat strong{font-size:18px}}
+
+.tap-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:12px 0;direction:rtl}
+.tap-tile{min-height:88px;border:1px solid var(--line);border-radius:14px;background:#f2faf5;color:var(--g);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:8px 4px;cursor:pointer}
+.tap-tile .tap-ar{font-family:"Noto Naskh Arabic","Amiri",serif;font-size:32px;line-height:1.35;color:#173f32;direction:rtl}
+.tap-tile small{font-size:10px;color:var(--muted);text-align:center}
+@media(max-width:390px){.tap-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style></head><body>
+<header><div class="wrap"><div class="top"><div class="logo">🌙 JAWI JUNIOR</div><div class="tag">BELAJAR • BERMAIN • MENGAJI</div></div><div class="hero"><div><h1>Jom belajar,<br>adik-adik! ✨</h1><p>Kenal huruf, belajar membaca dan tambah keyakinan.</p></div><div class="mascot">🧒🏻📖</div></div></div></header>
+<main>
+<section id="home" class="view active"><div class="heading"><div><h2>Perjalanan pembelajaran</h2><span class="muted">Kemajuan disimpan pada peranti ini</span></div><button class="soft" onclick="show('parent')">Ibu bapa</button></div>
+<div class="stats"><div class="stat"><strong id="done">0</strong><span class="muted">Selesai</span></div><div class="stat"><strong id="stars">0 ⭐</strong><span class="muted">Bintang</span></div><div class="stat"><strong id="kid">Adik</strong><span class="muted">Murid</span></div></div>
+<div class="heading"><h2>Pilih modul</h2><span class="muted">Mula dari asas</span></div><div id="modules" class="grid"></div>
+<div class="notice"><b>Nota pembelajaran:</b> Latihan Iqra' dalam aplikasi ini ialah bahan latihan asal yang disusun mengikut kemahiran bacaan berperingkat. Ia bukan salinan halaman buku rasmi Iqra'. Bacaan perlu disemak bersama guru al-Quran.</div></section>
+<section id="module" class="view"><div class="toolbar"><button class="back" onclick="show('home')">←</button><div><h2 id="mt">Modul</h2><span class="muted" id="md"></span></div></div><div id="content"></div></section>
+<section id="reader" class="view"><div class="toolbar"><button class="back" onclick="show('module')">←</button><div><h2 id="rt">Pelajaran</h2><span class="muted" id="rs"></span></div></div><div class="lesson"><div class="muted" id="count"></div><div class="arabic" id="ar"></div><div class="pron" id="pr"></div><p class="muted" id="ex"></p><div class="actions"><button class="soft" onclick="speak()">🔊 Dengar</button><button class="primary" onclick="complete()">Selesai ✓</button></div></div><div class="actions"><button class="soft" onclick="prev()">Sebelumnya</button><button class="soft" onclick="next()">Seterusnya →</button></div></section>
+<section id="parent" class="view"><div class="toolbar"><button class="back" onclick="show('home')">←</button><div><h2>Ruang Ibu Bapa</h2><span class="muted">Profil dan kemajuan</span></div></div><div class="panel"><label class="muted">Nama murid</label><div style="display:flex;gap:8px;margin-top:6px"><input class="field" id="name" placeholder="Nama anak"><button class="primary" onclick="saveName()">Simpan</button></div><p id="summary" class="muted"></p></div></section>
+<section id="quiz" class="view"><div class="toolbar"><button class="back" onclick="show('module')">←</button><div><h2>Kuiz kenal huruf</h2><span class="muted">Pilih jawapan yang betul</span></div></div><div class="lesson"><div class="muted">HURUF YANG DICARI</div><div class="arabic" id="qletter">ا</div><div class="choices" id="choices"></div><p id="feedback" class="pron"></p><button class="primary" onclick="newQuiz()">Soalan seterusnya</button></div></section>
+<footer>JAWI JUNIOR • Latihan Iqra’ 1–6</footer></main><nav><button onclick="show('home')"><b>⌂</b>Utama</button><button onclick="openMod('jawi')"><b>ا</b>Jawi</button><button onclick="openMod('iqra')"><b>📖</b>Iqra'</button><button onclick="openMod('hafazan')"><b>🌟</b>Hafazan</button></nav>
+<script>
+const letters=[['ا','Alif'],['ب','Ba'],['ت','Ta'],['ث','Tsa'],['ج','Jim'],['ح','Ha'],['خ','Kho'],['د','Dal'],['ذ','Dzal'],['ر','Ra'],['ز','Zai'],['س','Sin'],['ش','Syin'],['ص','Sad'],['ض','Dad'],['ط','To'],['ظ','Zo'],['ع','Ain'],['غ','Ghain'],['ف','Fa'],['ق','Qaf'],['ك','Kaf'],['ل','Lam'],['م','Mim'],['ن','Nun'],['و','Wau'],['ه','Ha'],['ي','Ya']];
+const harakat=[['اَ','Aa','Contoh bunyi baris atas.'],['اِ','Ii','Contoh bunyi baris bawah.'],['اُ','Uu','Contoh bunyi baris hadapan.'],['بَ','Ba','Ba dengan baris atas.'],['بِ','Bi','Bi dengan baris bawah.'],['بُ','Bu','Bu dengan baris hadapan.'],['تَ','Ta','Ta dengan baris atas.'],['تِ','Ti','Ti dengan baris bawah.'],['تُ','Tu','Tu dengan baris hadapan.']];
+const mods=[
+{id:'jawi',icon:'🔤',title:'Akademi Jawi',desc:'28 huruf Hijaiyah dan latihan bunyi.',items:letters.map(x=>[x[0],x[1],'Kenali bentuk dan nama huruf.'])},
+{id:'harakat',icon:'📝',title:'Baris & Bunyi',desc:'Latihan baris atas, bawah dan hadapan.',items:harakat},
+{id:'iqra',icon:'📘',title:"Iqra' 1–6",desc:'Enam jilid pembelajaran berperingkat dalam aplikasi.',volumes:6},
+{id:'muqaddam',icon:'📗',title:'Muqaddam',desc:'Modul latihan bacaan.',items:[['بِسْمِ اللَّهِ','Bismillah','Contoh latihan; kandungan penuh perlu disahkan.']]},
+{id:'quran',icon:'📖',title:'Al-Quran',desc:'Bacaan bersama bimbingan guru.',items:[['الْحَمْدُ لِلَّهِ','Alhamdulillah','Contoh paparan; bukan modul mushaf lengkap.']]},
+{id:'hafazan',icon:'🌟',title:'Juz Amma & Hafazan',desc:'Latihan surah pendek.',items:[['قُلْ هُوَ اللَّهُ أَحَدٌ','Qul huwallahu ahad','Permulaan Surah al-Ikhlas.'],['قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ','Qul a‘uzu birabbil-falaq','Permulaan Surah al-Falaq.']]},
+{id:'games',icon:'🎮',title:'Kuiz & Permainan',desc:'Uji ingatan huruf.',quiz:true}
+];
+let active=null,items=[],idx=0,progress=JSON.parse(localStorage.getItem('jj3-progress')||'{}'),kid=localStorage.getItem('jj3-kid')||'Adik',target='ا';
+function show(id){document.querySelectorAll('.view').forEach(x=>x.classList.remove('active'));document.getElementById(id).classList.add('active');if(id==='parent')refresh()}
+function save(){localStorage.setItem('jj3-progress',JSON.stringify(progress));refresh()}
+function refresh(){let n=Object.values(progress).filter(Boolean).length;document.getElementById('done').textContent=n;document.getElementById('stars').textContent=n+' ⭐';document.getElementById('kid').textContent=kid;document.getElementById('name').value=kid;document.getElementById('summary').textContent=n+' pelajaran ditanda selesai.';renderModules()}
+function renderModules(){document.getElementById('modules').innerHTML=mods.map(m=>{let n=m.items?m.items.filter((x,i)=>progress[m.id+'-'+i]).length:0;return `<button class="module" onclick="openMod('${m.id}')"><div class="ico">${m.icon}</div><h3>${m.title}</h3><p>${m.desc}</p><div class="bar"><i style="width:${m.items?n/m.items.length*100:0}%"></i></div></button>`}).join('')}
+function openMod(id){active=mods.find(x=>x.id===id);document.getElementById('mt').textContent=active.title;document.getElementById('md').textContent=active.desc;let c=document.getElementById('content');if(active.volumes){c.innerHTML=`<div class="panel"><h3>Belajar Iqra' dalam aplikasi</h3><p class="muted">Pilih jilid. Kandungan latihan akan dipaparkan di sini tanpa menghantar murid ke YouTube.</p></div><div class="heading"><h2>Pilih jilid Iqra'</h2><span class="muted">1 hingga 6</span></div><div class="grid">${Array.from({length:6},(_,i)=>`<button class="module" onclick="openVolume(${i+1})"><div class="ico">📘</div><h3>Iqra’ ${i+1}</h3><p>Buka latihan jilid ${i+1} dalam aplikasi.</p></button>`).join('')}</div><div class="notice">Nota: halaman penuh Iqra' 1–6 dan rakaman guru perempuan Malaysia masih perlu dimasukkan serta disemak. Tiada bacaan TTS Rumi digunakan sebagai ganti.</div>`}else if(active.quiz){c.innerHTML='<div class="panel"><p>Latih tubi mengenal huruf Arab.</p><button class="primary" onclick="newQuiz();show(\'quiz\')">Mula kuiz</button></div>'}else{items=active.items;c.innerHTML=`<div class="panel"><h3>Tekan untuk dengar</h3><p class="muted">Pilih huruf atau latihan. Susunan bermula dari kanan ke kiri seperti tulisan Jawi.</p></div><div class="tap-grid">${items.map((x,i)=>`<button class="tap-tile" onclick="openLesson(${i})" aria-label="Dengar ${x[1]}"><span class="tap-ar">${x[0]}</span><small>${x[1]}</small></button>`).join('')}</div>`}show('module')}
+const iqraLessons = {
+1: [
+['اَ','Alif berbaris atas','Kenal huruf tunggal berbaris atas.'],['بَ','Ba','Huruf ba dengan baris atas.'],['تَ','Ta','Huruf ta dengan baris atas.'],['ثَ','Tsa','Huruf tsa dengan baris atas.'],['جَ','Jim','Huruf jim dengan baris atas.'],['حَ','Ha','Huruf ha dengan baris atas.'],['خَ','Kha','Huruf kha dengan baris atas.'],['دَ','Da','Huruf dal dengan baris atas.'],['ذَ','Dza','Huruf zal dengan baris atas.'],['رَ','Ra','Huruf ra dengan baris atas.'],['زَ','Za','Huruf zai dengan baris atas.'],['سَ','Sa','Huruf sin dengan baris atas.'],['شَ','Sya','Huruf syin dengan baris atas.'],['صَ','Sa','Huruf sad dengan baris atas.'],['ضَ','Da','Huruf dad dengan baris atas.'],['طَ','Ta','Huruf to dengan baris atas.'],['ظَ','Za','Huruf zo dengan baris atas.'],['عَ','Ain','Huruf ain dengan baris atas.'],['غَ','Ghain','Huruf ghain dengan baris atas.'],['فَ','Fa','Huruf fa dengan baris atas.'],['قَ','Qa','Huruf qaf dengan baris atas.'],['كَ','Ka','Huruf kaf dengan baris atas.'],['لَ','La','Huruf lam dengan baris atas.'],['مَ','Ma','Huruf mim dengan baris atas.'],['نَ','Na','Huruf nun dengan baris atas.'],['وَ','Wa','Huruf wau dengan baris atas.'],['هَ','Ha','Huruf ha dengan baris atas.'],['يَ','Ya','Huruf ya dengan baris atas.']
+],
+2: [
+['اَبَ','A-ba','Gabungkan bunyi huruf berbaris atas.'],['اَتَ','A-ta','Baca dari kanan ke kiri.'],['اَجَ','A-ja','Cantumkan bunyi huruf.'],['بَتَ','Ba-ta','Gabungan ba dan ta.'],['بَثَ','Ba-tsa','Gabungan ba dan tsa.'],['تَجَ','Ta-ja','Gabungan ta dan jim.'],['جَحَ','Ja-ha','Gabungan jim dan ha.'],['حَخَ','Ha-kha','Bezakan bentuk huruf.'],['دَرَ','Da-ra','Gabungan dal dan ra.'],['سَمَ','Sa-ma','Baca dua bunyi berturutan.'],['كَتَ','Ka-ta','Gabungan kaf dan ta.'],['لَمَ','La-ma','Gabungan lam dan mim.']
+],
+3: [
+['بِ','Bi','Ba dengan baris bawah.'],['تِ','Ti','Ta dengan baris bawah.'],['جِ','Ji','Jim dengan baris bawah.'],['سِ','Si','Sin dengan baris bawah.'],['مِ','Mi','Mim dengan baris bawah.'],['بُ','Bu','Ba dengan baris hadapan.'],['تُ','Tu','Ta dengan baris hadapan.'],['جُ','Ju','Jim dengan baris hadapan.'],['سُ','Su','Sin dengan baris hadapan.'],['مُ','Mu','Mim dengan baris hadapan.'],['بَ بِ بُ','Ba · Bi · Bu','Bandingkan tiga baris pada huruf yang sama.'],['تَ تِ تُ','Ta · Ti · Tu','Baca baris atas, bawah dan hadapan.']
+],
+4: [
+['بًا','Ban','Pengenalan tanwin fathah.'],['بٍ','Bin','Pengenalan tanwin kasrah.'],['بٌ','Bun','Pengenalan tanwin dammah.'],['اَبْ','Ab','Pengenalan sukun.'],['اَتْ','At','Baca huruf mati selepas huruf berbaris.'],['اَجْ','Aj','Latihan gabungan dengan sukun.'],['بَا','Baa','Pengenalan bacaan panjang dengan alif.'],['بِي','Bii','Pengenalan bacaan panjang dengan ya.'],['بُو','Buu','Pengenalan bacaan panjang dengan wau.'],['تَا تِي تُو','Taa · Tii · Tuu','Bezakan bacaan pendek dan panjang.']
+],
+5: [
+['بَّ','Bba','Pengenalan tanda sabdu.'],['تَّ','Tta','Latihan huruf ta bersabdu.'],['مَّ','Mma','Latihan huruf mim bersabdu.'],['اِنَّ','Inna','Gabungan dengan sabdu.'],['ثُمَّ','Thumma','Contoh perkataan pendek untuk latihan sabdu.'],['مِنْ','Min','Latihan sukun dalam perkataan.'],['عَنْ','An','Latihan sukun pada nun.'],['قَدْ','Qad','Latihan huruf mati.'],['بِسْمِ','Bismi','Latihan rangkaian huruf berbaris.'],['رَبِّ','Rabbi','Perhatikan sabdu pada ba.']
+],
+6: [
+['اَلْحَمْدُ','Al-hamdu','Latihan gabungan baris dan sukun.'],['لِلّٰهِ','Lillaahi','Latihan lam dan bacaan panjang.'],['الرَّحْمٰنِ','Ar-Rahmaan','Latihan alif lam dan sabdu.'],['الرَّحِيْمِ','Ar-Rahiim','Latihan bacaan panjang dan baris bawah.'],['مَالِكِ','Maaliki','Latihan bacaan panjang.'],['يَوْمِ','Yaumi','Latihan gabungan huruf dan bunyi.'],['نَعْبُدُ','Na‘budu','Latihan sukun dan baris hadapan.'],['نَسْتَعِينُ','Nasta‘iinu','Latihan rangkaian huruf lebih panjang.'],['أَنْعَمْتَ','An‘amta','Latihan sukun dan beberapa baris.'],['وَلَا الضَّالِّينَ','Wa lad-dhaalliin','Latihan bacaan panjang dan sabdu.']
+]
+};
+function openVolume(v){
+  active={id:'iqra'+v,title:"Iqra' "+v,desc:'Latihan bacaan berperingkat'};
+  items=iqraLessons[v].map(x=>[x[0],x[1],x[2]]);
+  document.getElementById('mt').textContent=active.title;
+  document.getElementById('md').textContent='Jilid '+v+' • '+items.length+' latihan';
+  const c=document.getElementById('content');
+  c.innerHTML=`<div class="panel"><h3>Iqra' ${v} — latihan dalam aplikasi</h3><p class="muted">Ini latihan asal mengikut kemahiran bacaan secara berperingkat, bukan salinan halaman buku rasmi. Minta guru menyemak sebutan dan bacaan sebelum digunakan sebagai bahan pengajaran.</p><div class="notice">Rakaman suara guru belum dimasukkan. Butang dengar akan memaklumkan jika fail audio belum tersedia.</div></div><div class="tap-grid">${items.map((x,i)=>`<button class="tap-tile" onclick="openLesson(${i})" aria-label="Buka latihan ${i+1}"><span class="tap-ar">${x[0]}</span><small>Latihan ${i+1}</small></button>`).join('')}</div><button class="soft" style="margin-top:14px" onclick="openMod('iqra')">← Kembali ke pilihan jilid</button>`;
+  show('module');
+}
+function openLesson(i){
+  idx=i;
+  renderReader();
+  show('reader');
+  // Cuba mainkan rakaman sebaik murid memilih bahan.
+  speak();
+}
+function renderReader(){let x=items[idx];document.getElementById('rt').textContent=active.title;document.getElementById('rs').textContent='Latihan pembelajaran';document.getElementById('count').textContent=`PELAJARAN ${idx+1} / ${items.length}`;document.getElementById('ar').textContent=x[0];document.getElementById('pr').textContent=x[1];document.getElementById('ex').textContent=x[2]}
+function complete(){progress[active.id+'-'+idx]=true;save();if(idx<items.length-1){idx++;renderReader()}else alert('Syabas! Latihan selesai ⭐')}
+function prev(){if(idx>0){idx--;renderReader()}}function next(){if(idx<items.length-1){idx++;renderReader()}}
+let currentAudio=null;
+function speak(){
+  const key=(active.id==='jawi'?'jawi':active.id==='harakat'?'baris':active.id);
+  const audioPath=`audio/${key}/item${idx+1}.mp3`;
+  if(currentAudio){currentAudio.pause();currentAudio.currentTime=0;}
+  currentAudio=new Audio(audioPath);
+  currentAudio.preload='auto';
+  currentAudio.play().then(()=>{
+    const n=document.getElementById('audioNotice');
+    if(n)n.remove();
+  }).catch(()=>showAudioNotice());
+}
+function showAudioNotice(){
+  let n=document.getElementById('audioNotice');
+  if(!n){n=document.createElement('p');n.id='audioNotice';n.className='notice';document.querySelector('#reader .lesson').appendChild(n);}
+  n.textContent='Rakaman suara guru perempuan Malaysia belum tersedia untuk bahan ini. Kami tidak menggunakan suara automatik yang mungkin tersalah sebut. Sila masukkan rakaman MP3 yang telah disahkan ke folder audio yang ditetapkan.';
+}
+function saveName(){kid=document.getElementById('name').value.trim()||'Adik';localStorage.setItem('jj3-kid',kid);refresh()}
+function newQuiz(){let correct=letters[Math.floor(Math.random()*letters.length)];target=correct[0];document.getElementById('qletter').textContent=target;let opts=[correct];while(opts.length<4){let x=letters[Math.floor(Math.random()*letters.length)];if(!opts.some(y=>y[0]===x[0]))opts.push(x)}opts.sort(()=>Math.random()-.5);document.getElementById('choices').innerHTML=opts.map(x=>`<button class="choice" onclick="answer('${x[0]}','${correct[1]}')">${x[0]}</button>`).join('');document.getElementById('feedback').textContent=''}
+function answer(a,name){document.getElementById('feedback').textContent=a===target?'Betul! Ini huruf '+name+' ⭐':'Cuba lagi. Perhatikan bentuk huruf.'}
+refresh();if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script></body></html>
