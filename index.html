@@ -23,14 +23,12 @@ button{font:inherit}.primary,.soft,.back{border:0;border-radius:12px;padding:10p
 <section id="quiz" class="view"><div class="toolbar"><button class="back" onclick="show('module')">←</button><div><h2>Kuiz kenal huruf</h2><span class="muted">Pilih jawapan yang betul</span></div></div><div class="lesson"><div class="muted">HURUF YANG DICARI</div><div class="arabic" id="qletter">ا</div><div class="choices" id="choices"></div><p id="feedback" class="pron"></p><button class="primary" onclick="newQuiz()">Soalan seterusnya</button></div></section>
 <footer>JAWI JUNIOR • Prototaip v0.5</footer></main><nav><button onclick="show('home')"><b>⌂</b>Utama</button><button onclick="openMod('jawi')"><b>ا</b>Jawi</button><button onclick="openMod('iqra')"><b>📖</b>Iqra'</button><button onclick="openMod('hafazan')"><b>🌟</b>Hafazan</button></nav>
 <script>
-const IQRA_PLAYLIST='https://www.youtube.com/playlist?list=PL8PPGFIueFmieCS4JJYJ29oNslIZK_eM4';
-const IQRA_EMBED='https://www.youtube-nocookie.com/embed/videoseries?list=PL8PPGFIueFmieCS4JJYJ29oNslIZK_eM4';
 const letters=[['ا','Alif'],['ب','Ba'],['ت','Ta'],['ث','Tsa'],['ج','Jim'],['ح','Ha'],['خ','Kho'],['د','Dal'],['ذ','Dzal'],['ر','Ra'],['ز','Zai'],['س','Sin'],['ش','Syin'],['ص','Sad'],['ض','Dad'],['ط','To'],['ظ','Zo'],['ع','Ain'],['غ','Ghain'],['ف','Fa'],['ق','Qaf'],['ك','Kaf'],['ل','Lam'],['م','Mim'],['ن','Nun'],['و','Wau'],['ه','Ha'],['ي','Ya']];
 const harakat=[['اَ','Aa','Contoh bunyi baris atas.'],['اِ','Ii','Contoh bunyi baris bawah.'],['اُ','Uu','Contoh bunyi baris hadapan.'],['بَ','Ba','Ba dengan baris atas.'],['بِ','Bi','Bi dengan baris bawah.'],['بُ','Bu','Bu dengan baris hadapan.'],['تَ','Ta','Ta dengan baris atas.'],['تِ','Ti','Ti dengan baris bawah.'],['تُ','Tu','Tu dengan baris hadapan.']];
 const mods=[
 {id:'jawi',icon:'🔤',title:'Akademi Jawi',desc:'28 huruf Hijaiyah dan latihan bunyi.',items:letters.map(x=>[x[0],x[1],'Kenali bentuk dan nama huruf.'])},
 {id:'harakat',icon:'📝',title:'Baris & Bunyi',desc:'Latihan baris atas, bawah dan hadapan.',items:harakat},
-{id:'iqra',icon:'📘',title:"Iqra' 1–6",desc:'Enam jilid pembelajaran berperingkat dengan panduan video.',volumes:6},
+{id:'iqra',icon:'📘',title:"Iqra' 1–6",desc:'Enam jilid pembelajaran berperingkat dalam aplikasi.',volumes:6},
 {id:'muqaddam',icon:'📗',title:'Muqaddam',desc:'Modul latihan bacaan.',items:[['بِسْمِ اللَّهِ','Bismillah','Contoh latihan; kandungan penuh perlu disahkan.']]},
 {id:'quran',icon:'📖',title:'Al-Quran',desc:'Bacaan bersama bimbingan guru.',items:[['الْحَمْدُ لِلَّهِ','Alhamdulillah','Contoh paparan; bukan modul mushaf lengkap.']]},
 {id:'hafazan',icon:'🌟',title:'Juz Amma & Hafazan',desc:'Latihan surah pendek.',items:[['قُلْ هُوَ اللَّهُ أَحَدٌ','Qul huwallahu ahad','Permulaan Surah al-Ikhlas.'],['قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ','Qul a‘uzu birabbil-falaq','Permulaan Surah al-Falaq.']]},
@@ -41,13 +39,42 @@ function show(id){document.querySelectorAll('.view').forEach(x=>x.classList.remo
 function save(){localStorage.setItem('jj3-progress',JSON.stringify(progress));refresh()}
 function refresh(){let n=Object.values(progress).filter(Boolean).length;document.getElementById('done').textContent=n;document.getElementById('stars').textContent=n+' ⭐';document.getElementById('kid').textContent=kid;document.getElementById('name').value=kid;document.getElementById('summary').textContent=n+' pelajaran ditanda selesai.';renderModules()}
 function renderModules(){document.getElementById('modules').innerHTML=mods.map(m=>{let n=m.items?m.items.filter((x,i)=>progress[m.id+'-'+i]).length:0;return `<button class="module" onclick="openMod('${m.id}')"><div class="ico">${m.icon}</div><h3>${m.title}</h3><p>${m.desc}</p><div class="bar"><i style="width:${m.items?n/m.items.length*100:0}%"></i></div></button>`}).join('')}
-function openMod(id){active=mods.find(x=>x.id===id);document.getElementById('mt').textContent=active.title;document.getElementById('md').textContent=active.desc;let c=document.getElementById('content');if(active.volumes){c.innerHTML=`<div class="video-panel"><h3>🎥 Panduan Lengkap Iqra' 1–6</h3><p class="muted">Rujukan video: A.A.H. (Abu Al Humaira). Pilih jilid dalam senarai video YouTube.</p><div class="video-frame"><iframe src="${IQRA_EMBED}" title="Panduan Lengkap Iqra 1 hingga 6" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div><p style="margin:12px 0 0"><a class="video-link" href="${IQRA_PLAYLIST}" target="_blank" rel="noopener">Buka playlist di YouTube ↗</a></p></div><div class="heading"><h2>Pilih jilid Iqra'</h2><span class="muted">1 hingga 6</span></div><div class="grid">${Array.from({length:6},(_,i)=>`<button class="module" onclick="openVolume(${i+1})"><div class="ico">📘</div><h3>Iqra’ ${i+1}</h3><p>Tonton panduan jilid ${i+1} dalam playlist di atas.</p></button>`).join('')}</div><div class="notice">Video dibuka daripada YouTube sebagai bahan rujukan. Kandungan halaman dan latihan rasmi setiap jilid belum dimasukkan ke dalam aplikasi.</div>`}else if(active.quiz){c.innerHTML='<div class="panel"><p>Latih tubi mengenal huruf Arab.</p><button class="primary" onclick="newQuiz();show(\'quiz\')">Mula kuiz</button></div>'}else{items=active.items;c.innerHTML='<div class="rows">'+items.map((x,i)=>`<div class="item"><div><b>${i+1}. ${x[1]}</b><small>${x[0]}</small></div><button class="soft" onclick="openLesson(${i})">${progress[active.id+'-'+i]?'✓':'Buka'}</button></div>`).join('')+'</div>'}show('module')}
-function openVolume(v){window.open(IQRA_PLAYLIST,'_blank','noopener');document.getElementById('md').textContent="Rujukan video untuk Iqra' "+v; }
-function openLesson(i){idx=i;renderReader();show('reader')}
+function openMod(id){active=mods.find(x=>x.id===id);document.getElementById('mt').textContent=active.title;document.getElementById('md').textContent=active.desc;let c=document.getElementById('content');if(active.volumes){c.innerHTML=`<div class="panel"><h3>Belajar Iqra' dalam aplikasi</h3><p class="muted">Pilih jilid. Kandungan latihan akan dipaparkan di sini tanpa menghantar murid ke YouTube.</p></div><div class="heading"><h2>Pilih jilid Iqra'</h2><span class="muted">1 hingga 6</span></div><div class="grid">${Array.from({length:6},(_,i)=>`<button class="module" onclick="openVolume(${i+1})"><div class="ico">📘</div><h3>Iqra’ ${i+1}</h3><p>Buka latihan jilid ${i+1} dalam aplikasi.</p></button>`).join('')}</div><div class="notice">Nota: halaman penuh Iqra' 1–6 dan rakaman guru perempuan Malaysia masih perlu dimasukkan serta disemak. Tiada bacaan TTS Rumi digunakan sebagai ganti.</div>`}else if(active.quiz){c.innerHTML='<div class="panel"><p>Latih tubi mengenal huruf Arab.</p><button class="primary" onclick="newQuiz();show(\'quiz\')">Mula kuiz</button></div>'}else{items=active.items;c.innerHTML='<div class="rows">'+items.map((x,i)=>`<div class="item"><div><b>${i+1}. ${x[1]}</b><small>${x[0]}</small></div><button class="soft" onclick="openLesson(${i})">🔊 Dengar & buka</button></div>`).join('')+'</div>'}show('module')}
+function openVolume(v){
+  active={id:'iqra'+v,title:"Iqra' "+v,desc:'Latihan dalam aplikasi'};
+  document.getElementById('mt').textContent=active.title;
+  document.getElementById('md').textContent='Jilid '+v;
+  const c=document.getElementById('content');
+  c.innerHTML=`<div class="panel"><h3>Iqra' ${v}</h3><p class="muted">Ruang latihan jilid ${v}.</p><div class="notice">Kandungan halaman dan audio guru perempuan Malaysia belum dimasukkan. Saya tidak akan mereka-reka halaman atau sebutan Iqra'.</div><button class="soft" onclick="openMod('iqra')">← Kembali ke pilihan jilid</button></div>`;
+  show('module');
+}
+function openLesson(i){
+  idx=i;
+  renderReader();
+  show('reader');
+  // Cuba mainkan rakaman sebaik murid memilih bahan.
+  speak();
+}
 function renderReader(){let x=items[idx];document.getElementById('rt').textContent=active.title;document.getElementById('rs').textContent='Latihan pembelajaran';document.getElementById('count').textContent=`PELAJARAN ${idx+1} / ${items.length}`;document.getElementById('ar').textContent=x[0];document.getElementById('pr').textContent=x[1];document.getElementById('ex').textContent=x[2]}
 function complete(){progress[active.id+'-'+idx]=true;save();if(idx<items.length-1){idx++;renderReader()}else alert('Syabas! Latihan selesai ⭐')}
 function prev(){if(idx>0){idx--;renderReader()}}function next(){if(idx<items.length-1){idx++;renderReader()}}
-function speak(){if(!speechSynthesis){alert('Audio tidak disokong.');return}let u=new SpeechSynthesisUtterance(items[idx][1]);u.lang='ms-MY';u.rate=.78;speechSynthesis.cancel();speechSynthesis.speak(u)}
+let currentAudio=null;
+function speak(){
+  const key=(active.id==='jawi'?'jawi':active.id==='harakat'?'baris':active.id);
+  const audioPath=`audio/${key}/item${idx+1}.mp3`;
+  if(currentAudio){currentAudio.pause();currentAudio.currentTime=0;}
+  currentAudio=new Audio(audioPath);
+  currentAudio.preload='auto';
+  currentAudio.play().then(()=>{
+    const n=document.getElementById('audioNotice');
+    if(n)n.remove();
+  }).catch(()=>showAudioNotice());
+}
+function showAudioNotice(){
+  let n=document.getElementById('audioNotice');
+  if(!n){n=document.createElement('p');n.id='audioNotice';n.className='notice';document.querySelector('#reader .lesson').appendChild(n);}
+  n.textContent='Rakaman suara guru perempuan Malaysia belum tersedia untuk bahan ini. Kami tidak menggunakan suara automatik yang mungkin tersalah sebut. Sila masukkan rakaman MP3 yang telah disahkan ke folder audio yang ditetapkan.';
+}
 function saveName(){kid=document.getElementById('name').value.trim()||'Adik';localStorage.setItem('jj3-kid',kid);refresh()}
 function newQuiz(){let correct=letters[Math.floor(Math.random()*letters.length)];target=correct[0];document.getElementById('qletter').textContent=target;let opts=[correct];while(opts.length<4){let x=letters[Math.floor(Math.random()*letters.length)];if(!opts.some(y=>y[0]===x[0]))opts.push(x)}opts.sort(()=>Math.random()-.5);document.getElementById('choices').innerHTML=opts.map(x=>`<button class="choice" onclick="answer('${x[0]}','${correct[1]}')">${x[0]}</button>`).join('');document.getElementById('feedback').textContent=''}
 function answer(a,name){document.getElementById('feedback').textContent=a===target?'Betul! Ini huruf '+name+' ⭐':'Cuba lagi. Perhatikan bentuk huruf.'}
