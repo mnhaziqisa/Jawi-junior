@@ -24,7 +24,7 @@ button{font:inherit}.primary,.soft,.back{border:0;border-radius:12px;padding:10p
 <div class="heading"><h2>Pilih modul</h2><span class="muted">Mula dari asas</span></div><div id="modules" class="grid"></div>
 <div class="notice"><b>Nota pembelajaran:</b> Latihan Iqra' dalam aplikasi ini ialah bahan latihan asal yang disusun mengikut kemahiran bacaan berperingkat. Ia bukan salinan halaman buku rasmi Iqra'. Bacaan perlu disemak bersama guru al-Quran.</div></section>
 <section id="module" class="view"><div class="toolbar"><button class="back" onclick="show('home')">←</button><div><h2 id="mt">Modul</h2><span class="muted" id="md"></span></div></div><div id="content"></div></section>
-<section id="reader" class="view"><div class="toolbar"><button class="back" onclick="show('module')">←</button><div><h2 id="rt">Pelajaran</h2><span class="muted" id="rs"></span></div></div><div class="lesson"><div class="muted" id="count"></div><div class="arabic" id="ar"></div><div class="pron" id="pr"></div><p class="muted" id="ex"></p><div class="actions"><button class="soft" onclick="speak()">🔊 Dengar</button><button class="primary" onclick="complete()">Selesai ✓</button></div></div><div class="actions"><button class="soft" onclick="prev()">Sebelumnya</button><button class="soft" onclick="next()">Seterusnya →</button></div></section>
+<section id="reader" class="view"><div class="toolbar"><button class="back" onclick="show('module')">←</button><div><h2 id="rt">Pelajaran</h2><span class="muted" id="rs"></span></div></div><div class="lesson"><div class="muted" id="count"></div><div class="arabic" id="ar"></div><div class="pron" id="pr"></div><p class="muted" id="ex"></p><div class="actions"><button class="soft" onclick="speak()">🔊 Dengar semula</button><button class="primary" onclick="complete()">Selesai ✓</button></div></div><div class="actions"><button class="soft" onclick="prev()">Sebelumnya</button><button class="soft" onclick="next()">Seterusnya →</button></div></section>
 <section id="parent" class="view"><div class="toolbar"><button class="back" onclick="show('home')">←</button><div><h2>Ruang Ibu Bapa</h2><span class="muted">Profil dan kemajuan</span></div></div><div class="panel"><label class="muted">Nama murid</label><div style="display:flex;gap:8px;margin-top:6px"><input class="field" id="name" placeholder="Nama anak"><button class="primary" onclick="saveName()">Simpan</button></div><p id="summary" class="muted"></p></div></section>
 <section id="quiz" class="view"><div class="toolbar"><button class="back" onclick="show('module')">←</button><div><h2>Kuiz kenal huruf</h2><span class="muted">Pilih jawapan yang betul</span></div></div><div class="lesson"><div class="muted">HURUF YANG DICARI</div><div class="arabic" id="qletter">ا</div><div class="choices" id="choices"></div><p id="feedback" class="pron"></p><button class="primary" onclick="newQuiz()">Soalan seterusnya</button></div></section>
 <footer>JAWI JUNIOR • Latihan Iqra’ 1–6</footer></main><nav><button onclick="show('home')"><b>⌂</b>Utama</button><button onclick="openMod('jawi')"><b>ا</b>Jawi</button><button onclick="openMod('iqra')"><b>📖</b>Iqra'</button><button onclick="openMod('hafazan')"><b>🌟</b>Hafazan</button></nav>
@@ -86,21 +86,48 @@ function renderReader(){let x=items[idx];document.getElementById('rt').textConte
 function complete(){progress[active.id+'-'+idx]=true;save();if(idx<items.length-1){idx++;renderReader()}else alert('Syabas! Latihan selesai ⭐')}
 function prev(){if(idx>0){idx--;renderReader()}}function next(){if(idx<items.length-1){idx++;renderReader()}}
 let currentAudio=null;
-function speak(){
-  const key=(active.id==='jawi'?'jawi':active.id==='harakat'?'baris':active.id);
-  const audioPath=`audio/${key}/item${idx+1}.mp3`;
-  if(currentAudio){currentAudio.pause();currentAudio.currentTime=0;}
-  currentAudio=new Audio(audioPath);
-  currentAudio.preload='auto';
-  currentAudio.play().then(()=>{
-    const n=document.getElementById('audioNotice');
-    if(n)n.remove();
-  }).catch(()=>showAudioNotice());
+let selectedMalayVoice=null;
+function chooseMalayVoice(){
+  if(!('speechSynthesis' in window)) return null;
+  const voices=window.speechSynthesis.getVoices()||[];
+  // Prefer an explicitly Malaysian voice; otherwise use any Malay voice.
+  return voices.find(v=>/^ms-MY$/i.test(v.lang))
+      || voices.find(v=>/^ms/i.test(v.lang))
+      || null;
 }
-function showAudioNotice(){
+if('speechSynthesis' in window){
+  selectedMalayVoice=chooseMalayVoice();
+  window.speechSynthesis.onvoiceschanged=()=>{selectedMalayVoice=chooseMalayVoice();};
+}
+function speak(){
+  const x=items && items[idx];
+  if(!x) return;
+  if(currentAudio){currentAudio.pause();currentAudio.currentTime=0;currentAudio=null;}
+  if(!('speechSynthesis' in window)){
+    showAudioNotice('Pelayar ini tidak menyediakan fungsi suara. Cuba buka laman ini menggunakan Safari yang dikemas kini.');
+    return;
+  }
+  // Cancel previous speech so a new tile speaks immediately.
+  window.speechSynthesis.cancel();
+  selectedMalayVoice=chooseMalayVoice()||selectedMalayVoice;
+  const utterance=new SpeechSynthesisUtterance(String(x[1]||''));
+  utterance.lang=selectedMalayVoice ? selectedMalayVoice.lang : 'ms-MY';
+  if(selectedMalayVoice) utterance.voice=selectedMalayVoice;
+  utterance.rate=0.78;
+  utterance.pitch=1.08;
+  utterance.onstart=()=>{
+    const n=document.getElementById('audioNotice');
+    if(n) n.remove();
+  };
+  utterance.onerror=()=>{
+    showAudioNotice('Suara Bahasa Melayu tidak dapat dimainkan pada peranti ini. Semak tetapan suara iPhone.');
+  };
+  window.speechSynthesis.speak(utterance);
+}
+function showAudioNotice(message){
   let n=document.getElementById('audioNotice');
   if(!n){n=document.createElement('p');n.id='audioNotice';n.className='notice';document.querySelector('#reader .lesson').appendChild(n);}
-  n.textContent='Rakaman suara guru perempuan Malaysia belum tersedia untuk bahan ini. Kami tidak menggunakan suara automatik yang mungkin tersalah sebut. Sila masukkan rakaman MP3 yang telah disahkan ke folder audio yang ditetapkan.';
+  n.textContent=message||'Jika suara tidak kedengaran, semak tetapan suara pada iPhone.';
 }
 function saveName(){kid=document.getElementById('name').value.trim()||'Adik';localStorage.setItem('jj3-kid',kid);refresh()}
 function newQuiz(){let correct=letters[Math.floor(Math.random()*letters.length)];target=correct[0];document.getElementById('qletter').textContent=target;let opts=[correct];while(opts.length<4){let x=letters[Math.floor(Math.random()*letters.length)];if(!opts.some(y=>y[0]===x[0]))opts.push(x)}opts.sort(()=>Math.random()-.5);document.getElementById('choices').innerHTML=opts.map(x=>`<button class="choice" onclick="answer('${x[0]}','${correct[1]}')">${x[0]}</button>`).join('');document.getElementById('feedback').textContent=''}
