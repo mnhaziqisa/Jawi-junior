@@ -1,0 +1,10 @@
+{
+  "name": "JAWI JUNIOR",
+  "short_name": "Jawi Junior",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f7fbf8",
+  "theme_color": "#155e4b",
+  "lang": "ms"
+}

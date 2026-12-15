@@ -1,0 +1,19 @@
+JAWI JUNIOR v0.3
+
+Ditambah:
+- 28 huruf Hijaiyah untuk pengenalan
+- latihan baris asas (contoh asli)
+- kuiz pilihan jawapan
+- modul Iqra' jilid 1-6 sebagai struktur
+- menu Muqaddam, Al-Quran, Juz Amma/Hafazan
+- rekod kemajuan dan profil setempat
+- sokongan PWA
+
+Belum lengkap:
+- halaman penuh Iqra' 1-6 dan Muqaddam
+- kandungan mushaf/Juz Amma lengkap
+- rakaman suara guru Malaysia yang disahkan
+
+Kandungan buku yang dilindungi hak cipta tidak disalin tanpa kebenaran. JAKIM menyatakan terbitannya mempunyai hak cipta dan penggunaan semula perlu melalui prosedur kebenaran bertulis: https://www.islam.gov.my/en/guideline/464-garis-panduan-menggunakan-bahan-terbitan-jabatan-kemajuan-islam-malaysia-jakim
+
+Untuk menerbitkan website, hoskan semua fail ini pada HTTPS. Selepas itu buka di Safari iPhone > Share > Add to Home Screen.
